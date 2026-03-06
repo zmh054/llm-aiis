@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# virtual env
+venv/
+.env/
+
+# vector db
+chroma_db/
+
+# logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
