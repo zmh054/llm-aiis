@@ -1,4 +1,4 @@
-# Python
+# python
 __pycache__/
 *.pyc
 *.pyo
@@ -7,12 +7,12 @@ __pycache__/
 venv/
 .env/
 
-# vector db
+# chroma vector db
 chroma_db/
+*.sqlite3
 
 # logs
 *.log
 
-# OS
+# mac
 .DS_Store
-Thumbs.db
