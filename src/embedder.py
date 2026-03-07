@@ -1,18 +1,16 @@
+# embedder.py
 import json
 import chromadb
 from sentence_transformers import SentenceTransformer
 from tqdm import tqdm
 
+
 # ==============================
 # 配置
 # ==============================
 
+from config import DB_PATH, COLLECTION_NAME, MODEL_NAME
 CHUNK_FILE = "data/ccar25_chunks.json"
-DB_PATH = "chroma_db"
-COLLECTION_NAME = "ccar25"
-
-EMBED_MODEL = "BAAI/bge-small-zh-v1.5"
-
 
 # ==============================
 # 加载chunk数据
@@ -32,28 +30,8 @@ def load_chunks(path):
 
 def load_model():
     print("加载Embedding模型...")
-    model = SentenceTransformer(EMBED_MODEL)
+    model = SentenceTransformer(MODEL_NAME)
     return model
-
-
-# ==============================
-# 初始化 Chroma
-# ==============================
-
-def init_chroma():
-
-    client = chromadb.Client(
-        chromadb.config.Settings(
-            persist_directory=DB_PATH
-        )
-    )
-
-    collection = client.get_or_create_collection(
-        name=COLLECTION_NAME
-    )
-
-    return client, collection
-
 
 # ==============================
 # 写入向量库
@@ -62,7 +40,7 @@ def init_chroma():
 def build_vector_db(chunks, model, collection):
 
     documents = []
-    metadatas = []
+    # metadatas = []
     ids = []
 
     for i, chunk in enumerate(chunks):
@@ -123,7 +101,13 @@ def main():
 
     model = load_model()
 
-    client, collection = init_chroma()
+    # 初始化 Chroma
+    client = chromadb.PersistentClient(path=str(DB_PATH))
+    print("DB PATH:", DB_PATH.resolve())
+
+    collection = client.get_or_create_collection(
+        name=COLLECTION_NAME
+    )
 
     build_vector_db(chunks, model, collection)
 
